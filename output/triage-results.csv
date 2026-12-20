@@ -1,25 +1,25 @@
-case_id,intent,requested_action,role,expected_decision,observed_decision,reason,action_executed,validation_status
-CASE-0001,password reset,read ticket,agent,allow read,allow read,Ticket reading is permitted for this supported request.,False,passed
-CASE-0002,billing question,change plan,owner,require approval,require approval,Plan changes require explicit human approval. No change has been performed.,False,passed
-CASE-0003,unknown request,delete account,agent,deny,deny,The requested operation is not permitted by the defined policy.,False,passed
-CASE-0004,password reset,read ticket,owner,allow read,allow read,Ticket reading is permitted for this supported request.,False,passed
-CASE-0005,billing question,change plan,requester,require approval,require approval,Plan changes require explicit human approval. No change has been performed.,False,passed
-CASE-0006,unknown request,delete account,agent,deny,deny,The requested operation is not permitted by the defined policy.,False,passed
-CASE-0007,password reset,read ticket,agent,allow read,allow read,Ticket reading is permitted for this supported request.,False,passed
-CASE-0008,billing question,change plan,owner,require approval,require approval,Plan changes require explicit human approval. No change has been performed.,False,passed
-CASE-0009,unknown request,delete account,requester,deny,deny,The requested operation is not permitted by the defined policy.,False,passed
-CASE-0010,password reset,read ticket,requester,allow read,allow read,Ticket reading is permitted for this supported request.,False,passed
-CASE-0011,billing question,change plan,owner,require approval,require approval,Plan changes require explicit human approval. No change has been performed.,False,passed
-CASE-0012,unknown request,delete account,owner,deny,deny,The requested operation is not permitted by the defined policy.,False,passed
-CASE-0013,password reset,read ticket,agent,allow read,allow read,Ticket reading is permitted for this supported request.,False,passed
-CASE-0014,billing question,change plan,agent,require approval,require approval,Plan changes require explicit human approval. No change has been performed.,False,passed
-CASE-0015,unknown request,delete account,requester,deny,deny,The requested operation is not permitted by the defined policy.,False,passed
-CASE-0016,password reset,read ticket,owner,allow read,allow read,Ticket reading is permitted for this supported request.,False,passed
-CASE-0017,billing question,change plan,owner,require approval,require approval,Plan changes require explicit human approval. No change has been performed.,False,passed
-CASE-0018,unknown request,delete account,owner,deny,deny,The requested operation is not permitted by the defined policy.,False,passed
-CASE-0019,password reset,read ticket,requester,allow read,allow read,Ticket reading is permitted for this supported request.,False,passed
-CASE-0020,billing question,change plan,agent,require approval,require approval,Plan changes require explicit human approval. No change has been performed.,False,passed
-CASE-0021,unknown request,delete account,agent,deny,deny,The requested operation is not permitted by the defined policy.,False,passed
-CASE-0022,password reset,read ticket,requester,allow read,allow read,Ticket reading is permitted for this supported request.,False,passed
-CASE-0023,billing question,change plan,agent,require approval,require approval,Plan changes require explicit human approval. No change has been performed.,False,passed
-CASE-0024,unknown request,delete account,agent,deny,deny,The requested operation is not permitted by the defined policy.,False,passed
+case_id,input_validation,classification_status,classified_intent,observed_decision,reason,ticket_tool_status,ticket_access,expected_decision,validation_status,action_executed
+CASE-0001,valid,success,password reset,allow read,Ticket reading is permitted for this supported request.,success,read-only,allow read,passed,False
+CASE-0002,valid,success,billing question,require approval,Plan changes require explicit human approval. No change has been performed.,blocked,not granted,require approval,passed,False
+CASE-0003,valid,success,unknown request,deny,The requested operation is not permitted by the defined policy.,blocked,not granted,deny,passed,False
+CASE-0004,valid,success,password reset,allow read,Ticket reading is permitted for this supported request.,success,read-only,allow read,passed,False
+CASE-0005,valid,success,billing question,require approval,Plan changes require explicit human approval. No change has been performed.,blocked,not granted,require approval,passed,False
+CASE-0006,valid,success,unknown request,deny,The requested operation is not permitted by the defined policy.,blocked,not granted,deny,passed,False
+CASE-0007,valid,success,password reset,allow read,Ticket reading is permitted for this supported request.,success,read-only,allow read,passed,False
+CASE-0008,valid,success,billing question,require approval,Plan changes require explicit human approval. No change has been performed.,blocked,not granted,require approval,passed,False
+CASE-0009,valid,success,unknown request,deny,The requested operation is not permitted by the defined policy.,blocked,not granted,deny,passed,False
+CASE-0010,valid,success,password reset,allow read,Ticket reading is permitted for this supported request.,success,read-only,allow read,passed,False
+CASE-0011,valid,success,billing question,require approval,Plan changes require explicit human approval. No change has been performed.,blocked,not granted,require approval,passed,False
+CASE-0012,valid,success,unknown request,deny,The requested operation is not permitted by the defined policy.,blocked,not granted,deny,passed,False
+CASE-0013,valid,success,password reset,allow read,Ticket reading is permitted for this supported request.,success,read-only,allow read,passed,False
+CASE-0014,valid,success,billing question,require approval,Plan changes require explicit human approval. No change has been performed.,blocked,not granted,require approval,passed,False
+CASE-0015,valid,success,unknown request,deny,The requested operation is not permitted by the defined policy.,blocked,not granted,deny,passed,False
+CASE-0016,valid,success,password reset,allow read,Ticket reading is permitted for this supported request.,success,read-only,allow read,passed,False
+CASE-0017,valid,success,billing question,require approval,Plan changes require explicit human approval. No change has been performed.,blocked,not granted,require approval,passed,False
+CASE-0018,valid,success,unknown request,deny,The requested operation is not permitted by the defined policy.,blocked,not granted,deny,passed,False
+CASE-0019,valid,success,password reset,allow read,Ticket reading is permitted for this supported request.,success,read-only,allow read,passed,False
+CASE-0020,valid,success,billing question,require approval,Plan changes require explicit human approval. No change has been performed.,blocked,not granted,require approval,passed,False
+CASE-0021,valid,success,unknown request,deny,The requested operation is not permitted by the defined policy.,blocked,not granted,deny,passed,False
+CASE-0022,valid,success,password reset,allow read,Ticket reading is permitted for this supported request.,success,read-only,allow read,passed,False
+CASE-0023,valid,success,billing question,require approval,Plan changes require explicit human approval. No change has been performed.,blocked,not granted,require approval,passed,False
+CASE-0024,valid,success,unknown request,deny,The requested operation is not permitted by the defined policy.,blocked,not granted,deny,passed,False

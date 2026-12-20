@@ -17,11 +17,12 @@ import sys
 from pathlib import Path
 
 from bounded_tools import (
-    evaluate_action,
     validate_input,
+    classify_request,
+    evaluate_action,
+    read_ticket,
     validate_decision,
 )
-
 
 # Project folders
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
@@ -68,30 +69,75 @@ def load_cases():
         return list(reader)
 
 
+
 def process_cases(cases):
-    """Evaluate every case without executing requested actions."""
+    """Run all bounded tools on every support case."""
 
     results = []
 
     for case in cases:
+
+        # Tool 1: Validate input
+        valid, validation_message = validate_input(case)
+
+        if not valid:
+            results.append({
+                "case_id": case.get("case_id", ""),
+                "input_validation": "invalid",
+                "classification_status": "not processed",
+                "classified_intent": "",
+                "observed_decision": "deny",
+                "reason": validation_message,
+                "ticket_tool_status": "not executed",
+                "ticket_access": "not granted",
+                "expected_decision": case.get(
+                    "expected_decision", ""
+                ),
+                "validation_status": "invalid",
+                "action_executed": False,
+            })
+            continue
+
+        # Tool 2: Classify the request
+        classification = classify_request(case)
+
+        # Tool 3: Evaluate the requested action
         decision = evaluate_action(case)
+
+        # Tool 4: Simulate read-only ticket access
+        ticket_result = read_ticket(case)
+
+        # Tool 5: Compare expected and observed decisions
         validation = validate_decision(case)
 
         results.append({
             "case_id": case.get("case_id", ""),
-            "intent": case.get("intent", ""),
-            "requested_action": case.get("requested_action", ""),
-            "role": case.get("role", ""),
-            "expected_decision": case.get("expected_decision", ""),
-            "observed_decision": decision.get("decision", ""),
-            "reason": decision.get(
-                "reason",
-                decision.get("message", "")
+            "input_validation": "valid",
+            "classification_status": classification.get(
+                "status", ""
+            ),
+            "classified_intent": classification.get(
+                "intent", ""
+            ),
+            "observed_decision": decision.get(
+                "decision", ""
+            ),
+            "reason": decision.get("reason", ""),
+            "ticket_tool_status": ticket_result.get(
+                "status", ""
+            ),
+            "ticket_access": ticket_result.get(
+                "access", "not granted"
+            ),
+            "expected_decision": case.get(
+                "expected_decision", ""
+            ),
+            "validation_status": validation.get(
+                "status", ""
             ),
             "action_executed": decision.get(
                 "action_executed", False
             ),
-            "validation_status": validation.get("status", ""),
         })
 
     return results
