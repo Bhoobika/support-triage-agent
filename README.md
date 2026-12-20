@@ -85,17 +85,48 @@ Unsupported combinations are denied by default.
 
 A request requiring approval is not executed automatically. It is only identified for human review.
 
+
 ## 7. Bounded Tools
 
-The application defines five tools:
+The application defines and integrates five bounded tools into its case-processing workflow:
 
-1. `validate_input` – Checks required fields and supported roles.
-2. `classify_request` – Identifies the request intent.
-3. `evaluate_action` – Evaluates the request against policy rules.
-4. `read_ticket` – Simulates permitted read-only access.
-5. `validate_decision` – Compares expected and observed decisions.
+1. `validate_input` – Checks required fields and supported roles before processing.
+2. `classify_request` – Identifies and normalizes the support request intent.
+3. `evaluate_action` – Evaluates the requested action against predefined policy rules.
+4. `read_ticket` – Simulates permitted read-only ticket access and blocks other requests.
+5. `validate_decision` – Compares expected and observed policy decisions.
 
-All tools operate locally on synthetic input. No real customer data or external systems are accessed.
+All five tools are invoked by the main processing workflow for valid input cases.
+
+Invalid inputs are rejected before further processing.
+
+The tools operate locally on synthetic practice data. No real customer information or external systems are accessed.
+
+### Tool Execution Workflow
+
+```text
+Input Case
+    |
+    v
+Input Validation
+    |
+    v
+Request Classification
+    |
+    v
+Policy Evaluation
+    |
+    v
+Read-only Ticket Tool
+    |
+    v
+Decision Validation
+    |
+    v
+Generated Results
+```
+
+Approval-required and denied requests are blocked from ticket access. No account, billing, or plan modification is executed.
 
 ## 8. Setup and Execution
 
