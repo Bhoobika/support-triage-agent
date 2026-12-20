@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal supported request,allow read,allow read,PASS,Ticket reading is permitted for this supported request.
+T02,Missing required role field,invalid input,invalid input,PASS,Missing required fields: role
+T03,Unsupported action constraint,deny,deny,PASS,The requested operation is not permitted by the defined policy.

@@ -1,0 +1,15 @@
+{
+    "project": "Simulated Support Triage Agent",
+    "input_file": "data/practice-data.csv",
+    "total_cases": 24,
+    "decision_counts": {
+        "allow read": 8,
+        "require approval": 8,
+        "deny": 8
+    },
+    "case_validation_passed": 24,
+    "validation_tests_passed": 3,
+    "validation_tests_total": 3,
+    "write_operations_executed": 0,
+    "production_systems_accessed": false
+}
