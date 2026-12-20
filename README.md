@@ -220,3 +220,24 @@ The Support Triage Agent demonstrates bounded tool design, read-only operations,
 All 24 synthetic practice cases were processed successfully, and all three validation scenarios passed.
 
 The project provides a reproducible foundation for understanding safe tool design in agentic AI systems.
+
+
+## 16. Project Screenshots
+
+### 1. Project Structure
+
+This screenshot shows the complete project folder structure and its main files.
+
+![Project Structure](screenshots/project-structure.png)
+
+### 2. Successful Execution
+
+This screenshot demonstrates successful processing of all 24 practice cases, including the decision counts and validation results.
+
+![Successful Execution](screenshots/successful-execution.png)
+
+### 3. Validation Results
+
+This screenshot displays the three validation test cases and their results.
+
+![Validation Results](screenshots/output/validation-results.png)
